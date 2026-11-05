@@ -23,6 +23,7 @@
     brightnessctl
     pavucontrol
     dunst # Notification daemon for desktop notifications
+    python3Packages.py3status
 
     # CLI Utilities
     htop
