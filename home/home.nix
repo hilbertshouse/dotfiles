@@ -10,8 +10,9 @@
     firefox
     qbittorrent
     thunar
-    mpv # Added media player
+    mpv
     inputs.zen-browser.packages."${pkgs.system}".default
+    playerctl
 
     # Desktop / UI Utilities
     alacritty
@@ -22,8 +23,8 @@
     xclip
     brightnessctl
     pavucontrol
-    dunst # Notification daemon for desktop notifications
-    python3Packages.py3status
+    dunst
+    i3status
 
     # CLI Utilities
     htop
@@ -32,8 +33,13 @@
     gnumake
   ];
 
+  # Declarative XDG Config Symlinks for Window Manager & Status Bar
+  xdg.configFile = {
+    "i3".source = ../config/i3;
+    "i3status".source = ../config/i3status;
+  };
+
   # Declarative Git Configuration
-  # NEW (working)
   programs.git = {
     enable = true;
     settings = {

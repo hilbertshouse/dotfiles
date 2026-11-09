@@ -1,0 +1,38 @@
+# Set Super/Windows key as Mod
+set $mod Mod4
+
+font pango:monospace 8
+
+# Start a terminal
+bindsym $mod+Return exec alacritty
+
+# Kill focused window
+bindsym $mod+Shift+q kill
+
+# Program launcher
+bindsym $mod+d exec --no-startup-id rofi -show run
+
+# Change focus
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+
+# Split orientation
+bindsym $mod+h split h
+bindsym $mod+v split v
+
+# Toggle fullscreen
+bindsym $mod+f fullscreen toggle
+
+# Restart i3 in-place
+bindsym $mod+Shift+r restart
+
+# Exit i3 session
+bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3?' -B 'Yes, exit i3' 'i3-msg exit'"
+
+# Status Bar using py3status
+bar {
+    position bottom
+    status_command py3status -c ~/.config/i3status/config
+}

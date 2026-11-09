@@ -1,11 +1,15 @@
 { pkgs }:
 
+let
+  # Pin Python to 3.13 so cocotb evaluates successfully on unstable
+  pyPkgs = pkgs.python313Packages;
+in
 pkgs.mkShell {
   name = "asic-design-env";
 
   buildInputs = with pkgs; [
     # RTL Simulation & Waveforms
-    verilog
+    iverilog
     verilator
     gtkwave
 
@@ -18,8 +22,8 @@ pkgs.mkShell {
     ngspice
 
     # Build & Scripting
-    python3
-    python3Packages.cocotb
+    pyPkgs.python
+    pyPkgs.cocotb
     git
     gnumake
     cmake

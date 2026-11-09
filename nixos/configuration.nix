@@ -10,6 +10,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.systemd-boot.configurationLimit = 3;
 
+  hardware.bluetooth.enable = true;
+  services.blueman.enable = true;
+  
   # Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -67,10 +70,7 @@
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true; # Deduplicates files in /nix/store via hardlinks
   };
-
-  # Allow Unfree Packages
-  nixpkgs.config.allowUnfree = true;
-
+  
   # Baseline System Packages (Minimal set needed for recovery/administration)
   environment.systemPackages = with pkgs; [
     vim
