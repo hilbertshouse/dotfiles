@@ -5,6 +5,9 @@
     ./hardware-configuration.nix
   ];
 
+  services.gvfs.enable = true; # Recycle bin (Trash), removable media, MTP/SMB
+  services.dbus.enable = true; # Required for D-Bus service activation (tumbler / gvfs)
+
   #Storage Mount
   fileSystems."/home/nishchit/Storage" = {
     device = "/dev/disk/by-uuid/e6742a57-d2f2-4283-9945-ae1514675be8";
@@ -18,7 +21,7 @@
 
   hardware.bluetooth.enable = true;
   services.blueman.enable = true;
-  
+
   # Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
@@ -49,10 +52,11 @@
       enable = true;
       extraPackages = with pkgs; [ dmenu i3status ];
     };
-    displayManager.autoLogin = {
-      enable = true;
-      user = "nishchit";
-    };
+  };
+
+  services.displayManager.autoLogin = {
+    enable = true;
+    user = "nishchit";
   };
 
   # Enable sound with PipeWire
@@ -76,7 +80,7 @@
     experimental-features = [ "nix-command" "flakes" ];
     auto-optimise-store = true; # Deduplicates files in /nix/store via hardlinks
   };
-  
+
   # Baseline System Packages (Minimal set needed for recovery/administration)
   environment.systemPackages = with pkgs; [
     vim
@@ -89,7 +93,7 @@
   nix.gc = {
   automatic = true;
   dates = "boot"; # Runs on every system startup
-  options = "--delete-older-than 3d";
+  options = "--delete-older-than 2d";
   };
 
   system.stateVersion = "26.05";

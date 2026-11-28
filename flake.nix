@@ -40,7 +40,11 @@
         ];
       };
 
-      # Development Shells
-      devShells.${system}.chippy = import ./shells/chippy.nix { inherit pkgs; };
+     # Development Shells
+            devShells.${system} = {
+              default = import ./shells/default.nix { inherit pkgs; };
+              chippy = import ./shells/chippy.nix { inherit pkgs; };
+              memem = import ./shells/memem.nix { inherit pkgs; };
+            };
     };
 }

@@ -2,43 +2,43 @@
 
 let
   # Pin Python to 3.13 so cocotb evaluates successfully on unstable
-  pyPkgs = pkgs.python313Packages;[cite: 3]
+  pyPkgs = pkgs.python313Packages;
 in
 pkgs.mkShell {
-  name = "asic-design-env";[cite: 3]
+  name = "asic-design-env";
 
   buildInputs = with pkgs; [
     # RTL Simulation & Waveforms
-    iverilog[cite: 3]
-    verilator[cite: 3]
-    gtkwave[cite: 3]
-    xschem[cite: 3]
+    iverilog
+    verilator
+    gtkwave
+    xschem
 
-    # Synthesis[cite: 3]
-    yosys[cite: 3]
-    openroad[cite: 3]
+    # Synthesis
+    yosys
+    openroad
 
-    # Physical Design & Layout[cite: 3]
-    magic-vlsi[cite: 3]
-    netgen[cite: 3]
-    ngspice[cite: 3]
+    # Physical Design & Layout
+    magic-vlsi
+    netgen
+    ngspice
     klayout
 
-    # Build & Scripting[cite: 3]
-    pyPkgs.python[cite: 3]
-    pyPkgs.cocotb[cite: 3]
-    git[cite: 3]
-    gnumake[cite: 3]
-    cmake[cite: 3]
-    gcc[cite: 3]
-    tcl[cite: 3]
-    tk[cite: 3]
+    # Build & Scripting
+    pyPkgs.python
+    pyPkgs.cocotb
+    git
+    gnumake
+    cmake
+    gcc
+    tcl
+    tk
 
-    gettext[cite: 3]
+    gettext
   ];
 
   env = {
-    PDK = "gf180mcuC";[cite: 3]
+    PDK = "gf180mcuC";
   };
 
   shellHook = ''

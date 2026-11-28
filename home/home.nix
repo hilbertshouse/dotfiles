@@ -1,7 +1,11 @@
 { pkgs, inputs, ... }:
 
 {
-  
+
+  imports = [
+      ./modules/i3.nix
+    ];
+
   home.username = "nishchit";
   home.homeDirectory = "/home/nishchit";
   home.stateVersion = "24.11";
@@ -15,6 +19,14 @@
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     playerctl
     pulseaudio
+    tumbler             # Thumbnail service (clears ThunarThumbnailer warning)
+    ffmpegthumbnailer        # Video thumbnails via tumbler
+    poppler                  # PDF thumbnails via tumbler
+    thunar-archive-plugin
+    file-roller              # GUI archive handler (or use xarchiver / ark)
+    unzip
+    zip
+    p7zip
 
     # Desktop / UI Utilities
     alacritty
