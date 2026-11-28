@@ -5,6 +5,12 @@
     ./hardware-configuration.nix
   ];
 
+  #Storage Mount
+  fileSystems."/home/nishchit/Storage" = {
+    device = "/dev/disk/by-uuid/e6742a57-d2f2-4283-9945-ae1514675be8";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
   # Bootloader
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;

@@ -1,6 +1,7 @@
 { pkgs, inputs, ... }:
 
 {
+  
   home.username = "nishchit";
   home.homeDirectory = "/home/nishchit";
   home.stateVersion = "24.11";
@@ -11,8 +12,9 @@
     qbittorrent
     thunar
     mpv
-    inputs.zen-browser.packages."${pkgs.system}".default
+    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     playerctl
+    pulseaudio
 
     # Desktop / UI Utilities
     alacritty
@@ -24,19 +26,23 @@
     brightnessctl
     pavucontrol
     dunst
-    i3status
 
     # CLI Utilities
     htop
     ripgrep
     tree
     gnumake
+
+    # Editor
+    zed-editor
+
+    # SSH
+    openssh
   ];
 
-  # Declarative XDG Config Symlinks for Window Manager & Status Bar
-  xdg.configFile = {
-    "i3".source = ../config/i3;
-    "i3status".source = ../config/i3status;
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
   };
 
   # Declarative Git Configuration
