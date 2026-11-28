@@ -3,8 +3,10 @@
 {
 
   imports = [
-      ./modules/i3.nix
-    ];
+    ./modules/i3.nix
+    ./modules/editors-browsers.nix
+    ./modules/shell-direnv.nix
+  ];
 
   home.username = "nishchit";
   home.homeDirectory = "/home/nishchit";
@@ -12,11 +14,9 @@
 
   home.packages = with pkgs; [
     # Applications
-    firefox
     qbittorrent
     thunar
     mpv
-    inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     playerctl
     pulseaudio
     tumbler             # Thumbnail service (clears ThunarThumbnailer warning)
@@ -45,8 +45,6 @@
     tree
     gnumake
 
-    # Editor
-    zed-editor
 
     # SSH
     openssh
