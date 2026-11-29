@@ -74,9 +74,18 @@
     config.common.default = "gtk";
   };
 
-  services.displayManager.autoLogin = {
+  services.displayManager = {
     enable = true;
-    user = "nishchit";
+    autoLogin.enable = false;
+
+    ly = {
+      enable = true;
+      x11Support = true; # set false if using Wayland-only sessions
+      settings = {
+        animate = true;
+        animation = "cmatrix";
+      };
+    };
   };
 
   # Enable sound with PipeWire
@@ -105,11 +114,14 @@
   environment.systemPackages = with pkgs; [
     adwaita-icon-theme
     hicolor-icon-theme
+    keepassxc
+    libsecret
     vim
     wget
     git
     pciutils
     usbutils
+    ly
   ];
 
   nix.gc = {
