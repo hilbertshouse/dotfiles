@@ -12,7 +12,9 @@ exec --no-startup-id dex --autostart --environment i3
 exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
 exec --no-startup-id nm-applet
 exec --no-startup-id kdeconnectd
+exec --no-startup-id dunst
 exec --no-startup-id feh --bg-fill ~/Pictures/solvay.jpg
+exec --no-startup-id copyq
 
 # --- Audio & Media Controls ---
 # Signal RTMIN+10 on i3status-rust sound block when available
@@ -34,6 +36,21 @@ bindsym Control+Next exec --no-startup-id playerctl position 10-
 bindsym Shift+Prior exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status_rust
 bindsym Shift+Next exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status_rust
 bindsym Shift+End exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status_rust
+
+
+# --- Screenshots (maim + xclip) ---
+# Region selection -> Clipboard
+bindsym --release Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Region copied to clipboard"'
+
+# Full screen -> Clipboard
+bindsym Shift+Print exec --no-startup-id sh -c 'maim | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Fullscreen copied to clipboard"'
+
+# Active window -> Clipboard
+bindsym $mod+Print exec --no-startup-id sh -c 'maim -i $(xdotool getactivewindow) | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Window copied to clipboard"'
+
+# Region selection -> Save to ~/Pictures/Screenshots with timestamp
+bindsym --release Control+Print exec --no-startup-id sh -c 'mkdir -p ~/Pictures/Screenshots && file=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && maim -s "$file" && notify-send "Screenshot Saved" "$file"'
+
 
 # --- Core Window & Launcher Bindings ---
 floating_modifier $mod
