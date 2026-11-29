@@ -1,115 +1,10 @@
-# i3 config file (v4)
-# Reference: https://i3wm.org/docs/userguide.html
+# i3 config (v4)
 
+# ===== Variables =====
 set $mod Mod4
 set $term alacritty
-
-# Font for window titles and bar
-font pango:DejaVu Sans Mono 10
-
-# --- Autostart ---
-exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
-exec --no-startup-id nm-applet
-exec --no-startup-id kdeconnectd
-exec --no-startup-id dunst
-exec --no-startup-id feh --bg-fill ~/Pictures/solvay.jpg
-exec --no-startup-id copyq
-
-# --- Audio & Media Controls ---
-# Signal RTMIN+10 on i3status-rust sound block when available
 set $refresh_i3status_rust pkill -RTMIN+10 i3status-rs
 
-# Standard media/volume keys
-bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status_rust
-bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status_rust
-bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status_rust
-bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status_rust
-
-# Custom sticker / navigation-cluster bindings
-bindsym Pause exec --no-startup-id playerctl play-pause
-bindsym Scroll_Lock exec --no-startup-id playerctl next
-bindsym Shift+Scroll_Lock exec --no-startup-id playerctl previous
-bindsym Control+Prior exec --no-startup-id playerctl position 10+
-bindsym Control+Next exec --no-startup-id playerctl position 10-
-
-bindsym Shift+Prior exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status_rust
-bindsym Shift+Next exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status_rust
-bindsym Shift+End exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status_rust
-
-
-# --- Screenshots (maim + xclip) ---
-# Region selection -> Clipboard
-bindsym --release Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Region copied to clipboard"'
-
-# Full screen -> Clipboard
-bindsym Shift+Print exec --no-startup-id sh -c 'maim | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Fullscreen copied to clipboard"'
-
-# Active window -> Clipboard
-bindsym $mod+Print exec --no-startup-id sh -c 'maim -i $(xdotool getactivewindow) | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Window copied to clipboard"'
-
-# Region selection -> Save to ~/Pictures/Screenshots with timestamp
-bindsym --release Control+Print exec --no-startup-id sh -c 'mkdir -p ~/Pictures/Screenshots && file=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && maim -s "$file" && notify-send "Screenshot Saved" "$file"'
-
-# Toggle CopyQ history popup
-bindsym $mod+Shift+v exec --no-startup-id copyq toggle
-
-# Float and center the CopyQ window instead of tiling it
-for_window [class="copyq"] floating enable, resize set 600 450, move position center
-
-# --- Core Window & Launcher Bindings ---
-floating_modifier $mod
-tiling_drag modifier titlebar
-
-bindsym $mod+Return exec $term
-bindsym $mod+Shift+q kill
-bindsym $mod+d exec rofi -show drun
-bindsym $mod+Shift+x exec --no-startup-id loginctl lock-session
-
-# Wi-Fi quick toggle (bounces radio when stuck)
-bindsym $mod+Shift+w exec --no-startup-id sh -c "nmcli radio wifi off && sleep 0.5 && nmcli radio wifi on"
-
-# --- Scratchpad ---
-# Move focused window to scratchpad
-bindsym $mod+Shift+minus move scratchpad
-# Show/hide/cycle scratchpad windows
-bindsym $mod+minus scratchpad show
-
-# --- Focus & Movement (Vim + Arrows) ---
-bindsym $mod+j focus left
-bindsym $mod+k focus down
-bindsym $mod+l focus up
-bindsym $mod+semicolon focus right
-
-bindsym $mod+Left focus left
-bindsym $mod+Down focus down
-bindsym $mod+Up focus up
-bindsym $mod+Right focus right
-
-bindsym $mod+Shift+j move left
-bindsym $mod+Shift+k move down
-bindsym $mod+Shift+l move up
-bindsym $mod+Shift+semicolon move right
-
-bindsym $mod+Shift+Left move left
-bindsym $mod+Shift+Down move down
-bindsym $mod+Shift+Up move up
-bindsym $mod+Shift+Right move right
-
-# --- Splits, Layouts & Floating ---
-bindsym $mod+h split h
-bindsym $mod+v split v
-bindsym $mod+f fullscreen toggle
-
-bindsym $mod+s layout stacking
-bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
-
-bindsym $mod+Shift+space floating toggle
-bindsym $mod+space focus mode_toggle
-bindsym $mod+a focus parent
-
-# --- Workspaces ---
 set $ws1 "1:term"
 set $ws2 "2:web"
 set $ws3 "3"
@@ -121,6 +16,91 @@ set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 
+# ===== Font =====
+font pango:DejaVu Sans Mono 12
+
+# ===== Autostart =====
+exec --no-startup-id dex --autostart --environment i3
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+exec --no-startup-id nm-applet
+exec --no-startup-id kdeconnectd
+exec --no-startup-id dunst
+exec --no-startup-id copyq
+exec --no-startup-id feh --bg-fill ~/Pictures/solvay.jpg
+
+# ===== Window behaviour =====
+floating_modifier $mod
+tiling_drag modifier titlebar
+for_window [class="copyq"] floating enable, resize set 600 450, move position center
+
+# ===== Audio =====
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status_rust
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status_rust
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status_rust
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status_rust
+
+# Navigation-cluster shortcuts
+bindsym Shift+Prior exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status_rust
+bindsym Shift+Next exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status_rust
+bindsym Shift+End exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status_rust
+
+# ===== Media (playerctl) =====
+bindsym Pause exec --no-startup-id playerctl play-pause
+bindsym Scroll_Lock exec --no-startup-id playerctl next
+bindsym Shift+Scroll_Lock exec --no-startup-id playerctl previous
+bindsym Control+Prior exec --no-startup-id playerctl position 10+
+bindsym Control+Next exec --no-startup-id playerctl position 10-
+
+# ===== Screenshots (maim + xclip) =====
+bindsym --release Print exec --no-startup-id sh -c 'maim -s | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Region copied to clipboard"'
+bindsym --release Shift+Print exec --no-startup-id sh -c 'maim | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Fullscreen copied to clipboard"'
+bindsym --release $mod+Print exec --no-startup-id sh -c 'maim -i $(xdotool getactivewindow) | xclip -selection clipboard -t image/png && notify-send "Screenshot" "Window copied to clipboard"'
+bindsym --release Control+Print exec --no-startup-id sh -c 'mkdir -p ~/Pictures/Screenshots && file=~/Pictures/Screenshots/$(date +%Y-%m-%d_%H-%M-%S).png && maim -s "$file" && notify-send "Screenshot Saved" "$file"'
+
+# ===== Apps & system =====
+bindsym $mod+Return exec $term
+bindsym $mod+d exec rofi -show drun
+bindsym $mod+Shift+q kill
+bindsym $mod+Shift+x exec --no-startup-id loginctl lock-session
+bindsym $mod+Shift+v exec --no-startup-id copyq toggle
+bindsym $mod+Shift+w exec --no-startup-id sh -c "nmcli networking off && sleep 0.5 && nmcli networking on"
+
+# ===== Focus & movement =====
+bindsym $mod+j focus left
+bindsym $mod+k focus down
+bindsym $mod+l focus up
+bindsym $mod+semicolon focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+bindsym $mod+Shift+j move left
+bindsym $mod+Shift+k move down
+bindsym $mod+Shift+l move up
+bindsym $mod+Shift+semicolon move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+bindsym $mod+a focus parent
+bindsym $mod+space focus mode_toggle
+
+# ===== Layout =====
+bindsym $mod+h split h
+bindsym $mod+v split v
+bindsym $mod+f fullscreen toggle
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+bindsym $mod+Shift+space floating toggle
+
+# ===== Scratchpad =====
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# ===== Workspaces =====
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
 bindsym $mod+3 workspace number $ws3
@@ -143,11 +123,11 @@ bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
 
-# --- Session & Resize ---
-bindsym $mod+Shift+c reload
+# ===== Session =====
 bindsym $mod+Shift+r restart
 bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'Exit i3 session?' -B 'Yes, exit i3' 'i3-msg exit'"
 
+# ===== Resize mode =====
 mode "resize" {
     bindsym j resize shrink width 10 px or 10 ppt
     bindsym k resize grow height 10 px or 10 ppt
@@ -163,12 +143,23 @@ mode "resize" {
     bindsym Escape mode "default"
     bindsym $mod+r mode "default"
 }
-
 bindsym $mod+r mode "resize"
 
-# --- Status Bar (i3status-rust) ---
+# ===== Bar =====
 bar {
     status_command i3status-rs /home/nishchit/dotfiles/config/i3status-rust/config.toml
     position bottom
     tray_output primary
+    font pango:JetBrainsMono Nerd Font 10
+    separator_symbol "  "
+    colors {
+        background #282828
+        statusline #ebdbb2
+        separator  #504945
+        focused_workspace  #458588 #458588 #fbf1c7
+        active_workspace   #3c3836 #3c3836 #ebdbb2
+        inactive_workspace #282828 #282828 #928374
+        urgent_workspace   #cc241d #cc241d #fbf1c7
+        binding_mode       #d79921 #d79921 #282828
+    }
 }

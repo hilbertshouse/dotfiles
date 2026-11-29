@@ -1,27 +1,51 @@
 [theme]
-theme = "plain"
+theme = "gruvbox-dark"
 
 [icons]
-icons = "awesome5"
+icons = "awesome6"
 
 [[block]]
-block = "music"
-player = ["mpv"]
-format = " {$combo.str(max_width:25,rot_interval:0.5)|} "
+block = "cpu"
+interval = 2
+format = " $icon $utilization "
+
+[[block]]
+block = "memory"
+format = " $icon $mem_used_percents "
+
+[[block]]
+block = "temperature"
+format = " $icon $average "
+
+[[block]]
+block = "disk_space"
+path = "/"
+info_type = "available"
+format = " $icon $available "
 
 [[block]]
 block = "sound"
-driver = "pulseaudio"
+driver = "pipewire"   # or "pulseaudio"
 signal = 10
+format = " $icon $volume "
+
+[[block]]
+block = "music"
+format = " $icon {$combo.str(max_w:40) |} "
 
 [[block]]
 block = "net"
-format = " {$ssid} {$signal_percent}% | down "
+device = "^en.*"          # matches USB ethernet (enx...) and built-in ethernet (en...)
+interval = 2
+format = " $icon $ip"
+inactive_format = " $icon Offline "
+missing_format = " × "
 
 [[block]]
 block = "battery"
-format = " {percentage} ({time}) "
+format = " $icon $percentage ($time) "
+full_format = " $icon $percentage "
 
 [[block]]
 block = "time"
-format = " %a %d %b %H:%M "
+format = " $icon $timestamp.datetime(f:'%a %d %b  %H:%M') "
