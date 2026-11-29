@@ -59,6 +59,13 @@
     };
   };
 
+  xdg.portal = {
+    enable = true;
+    extraPortals = with pkgs; [
+      xdg-desktop-portal-gtk
+    ];
+  };
+
   services.displayManager.autoLogin = {
     enable = true;
     user = "nishchit";
