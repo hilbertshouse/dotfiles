@@ -33,7 +33,6 @@
     rofi
     feh
     picom
-    flameshot
     xclip
     brightnessctl
     pavucontrol
