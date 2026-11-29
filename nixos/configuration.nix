@@ -5,6 +5,13 @@
     ./hardware-configuration.nix
   ];
 
+  fonts.packages = with pkgs; [
+    font-awesome
+    nerd-fonts.symbols-only
+    # Optional: a patched monospace Nerd Font
+    # nerd-fonts.jetbrains-mono
+  ];
+
   # Ensures system-wide icon lookup works across window managers
   environment.pathsToLink = [ "/share/icons" ];
 

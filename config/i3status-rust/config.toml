@@ -2,11 +2,11 @@
 theme = "plain"
 
 [icons]
-icons = "none"
+icons = "awesome5"
 
 [[block]]
 block = "music"
-player = "playerctl"
+player = ["mpv"]
 format = " {$combo.str(max_width:25,rot_interval:0.5)|} "
 
 [[block]]
@@ -16,7 +16,7 @@ signal = 10
 
 [[block]]
 block = "net"
-format = " ^icon_net_up {$ssid} {$signal_percent}% | ^icon_net_down {}"
+format = " {$ssid} {$signal_percent}% | down "
 
 [[block]]
 block = "battery"
