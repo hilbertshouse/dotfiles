@@ -22,7 +22,6 @@ pkgs.mkShell {
     magic-vlsi
     netgen
     ngspice
-    klayout
 
     # Build & Scripting
     pyPkgs.python

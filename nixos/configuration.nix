@@ -1,19 +1,24 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
   ];
 
-  services.gvfs.enable = true; # Recycle bin (Trash), removable media, MTP/SMB
-  services.dbus.enable = true; # Required for D-Bus service activation (tumbler / gvfs)
+  # Ensures system-wide icon lookup works across window managers
+  environment.pathsToLink = [ "/share/icons" ];
 
-  #Storage Mount
+  services.gvfs.enable = true; # Recycle bin (Trash), removable media, MTP/SMB
+  programs.dconf.enable = true;
+  services.dbus.enable = true; # Required for D-Bus service activation (tumbler / gvfs / dconf)
+
+  # Storage Mount
   fileSystems."/home/nishchit/Storage" = {
     device = "/dev/disk/by-uuid/e6742a57-d2f2-4283-9945-ae1514675be8";
     fsType = "ext4";
     options = [ "nofail" ];
   };
+
   # Bootloader
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -68,6 +73,7 @@
     alsa.support32Bit = true;
     pulse.enable = true;
   };
+
   # User Account Definition
   users.users.nishchit = {
     isNormalUser = true;
@@ -81,8 +87,9 @@
     auto-optimise-store = true; # Deduplicates files in /nix/store via hardlinks
   };
 
-  # Baseline System Packages (Minimal set needed for recovery/administration)
   environment.systemPackages = with pkgs; [
+    adwaita-icon-theme
+    hicolor-icon-theme
     vim
     wget
     git
@@ -91,9 +98,9 @@
   ];
 
   nix.gc = {
-  automatic = true;
-  dates = "boot"; # Runs on every system startup
-  options = "--delete-older-than 2d";
+    automatic = true;
+    dates = "boot"; # Runs on every system startup
+    options = "--delete-older-than 2d";
   };
 
   system.stateVersion = "26.05";

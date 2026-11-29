@@ -5,6 +5,8 @@ let
   dotDir = "${homeDir}/dotfiles";
 in
 {
+   imports = [ ./pdk.nix ];
+
   home.packages = with pkgs; [
     eza
     bat

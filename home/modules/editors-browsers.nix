@@ -5,7 +5,7 @@
     zed-editor
     nixd
     nil
-    nixfmt-rfc-style
+    nixfmt
     firefox
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];

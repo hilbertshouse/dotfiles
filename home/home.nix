@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 
 {
 
@@ -38,6 +38,7 @@
     brightnessctl
     pavucontrol
     dunst
+    i3status-rust
 
     # CLI Utilities
     htop
