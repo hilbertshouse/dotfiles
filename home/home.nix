@@ -13,6 +13,7 @@
   home.stateVersion = "24.11";
 
   home.packages = with pkgs; [
+    python3
     # Applications
     qbittorrent
     thunar
