@@ -18,6 +18,7 @@
     qbittorrent
     thunar
     mpv
+    signal-desktop
     playerctl
     pulseaudio
     tumbler             # Thumbnail service (clears ThunarThumbnailer warning)
