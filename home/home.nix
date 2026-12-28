@@ -27,7 +27,7 @@
     unzip
     zip
     p7zip
-
+    kicad
     # Desktop / UI Utilities
     alacritty
     rofi

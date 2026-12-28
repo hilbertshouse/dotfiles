@@ -76,16 +76,18 @@
 
   services.displayManager = {
     enable = true;
-    autoLogin.enable = false;
+    #sessionPackages = [ pkgs.i3 ];
+    autoLogin.enable = true;
+    autoLogin.user = "nishchit";
 
-    ly = {
-      enable = true;
-      x11Support = true; # set false if using Wayland-only sessions
-      settings = {
-        animate = true;
-        animation = "cmatrix";
-      };
-    };
+    #ly = {
+    #  enable = true;
+    #  x11Support = true; # set false if using Wayland-only sessions
+    #  settings = {
+    #    animate = true;
+    #    animation = "cmatrix";
+    #  };
+    #};
   };
 
   # Enable sound with PipeWire
@@ -121,7 +123,8 @@
     git
     pciutils
     usbutils
-    ly
+    xorg.xauth
+   # xorg.xutils
   ];
 
   nix.gc = {
